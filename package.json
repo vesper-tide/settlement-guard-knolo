@@ -1,0 +1,19 @@
+{
+  "name": "settlement-guard-knolo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Original Apache-2.0 Knolo Knowledge Pack & deterministic BigInt settlement conservation auditor with pinned MCP query receipts.",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build-pack": "node scripts/build_and_evidence.mjs",
+    "verify": "node evidence.mjs check"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.13",
+    "@knolo/mcp": "0.2.6"
+  }
+}

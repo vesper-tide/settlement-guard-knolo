@@ -1,0 +1,14 @@
+{
+  "packRef": "canglianer-rgb/settlement-guard@1.0.0",
+  "license": "Apache-2.0",
+  "image": "pack/skills.v5",
+  "policy": "pack/policy.json",
+  "sha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+  "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+  "principal": "box:reader",
+  "packages": {
+    "@knolo/box": "0.1.4",
+    "@knolo/mcp": "0.2.6",
+    "@knolo/cli": "6.2.13"
+  }
+}

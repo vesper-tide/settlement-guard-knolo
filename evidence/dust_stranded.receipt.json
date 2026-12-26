@@ -1,0 +1,113 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+    "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+    "reference": "canglianer-rgb/settlement-guard@1.0.0"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_3e2d1c3d0eb248bdb5d84183",
+    "createdAt": "2026-12-26T10:15:20.481Z",
+    "imageId": "settlement-guard",
+    "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+    "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+    "query": "stranded dust truncation escrow conservation",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 13,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 3,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "stranded",
+              "phrase": false
+            },
+            {
+              "text": "dust",
+              "phrase": false
+            },
+            {
+              "text": "truncation",
+              "phrase": false
+            },
+            {
+              "text": "escrow",
+              "phrase": false
+            },
+            {
+              "text": "conservation",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-851e74232b4076c4c1f9e33882ee7f20150ade39cb96d13cf4c5b6650e633821",
+      "hits": [
+        {
+          "objectId": "sha256-3090e5187de470a7fdeb9c54d23b58248f45a85c653e5d36ae3aafeddeccf284",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-ed50d665fc774bcea5b524e69aeddbbb4a127777e5288f245fa5019edb76c846"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-851e74232b4076c4c1f9e33882ee7f20150ade39cb96d13cf4c5b6650e633821",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3090e5187de470a7fdeb9c54d23b58248f45a85c653e5d36ae3aafeddeccf284",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-70e527abb28726aea5e78782a56e6f0e63632ceeba0d15c515ff60604023db2f"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3090e5187de470a7fdeb9c54d23b58248f45a85c653e5d36ae3aafeddeccf284",
+        "start": 0,
+        "end": 262
+      }
+    ]
+  }
+}

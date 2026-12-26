@@ -1,0 +1,160 @@
+{
+  "packRef": "canglianer-rgb/settlement-guard@1.0.0",
+  "license": "Apache-2.0",
+  "pin": {
+    "sha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+    "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543"
+  },
+  "mcpServer": {
+    "name": "knolo",
+    "version": "0.2.6"
+  },
+  "mcpStatusOk": true,
+  "mcpVerifyOk": true,
+  "entries": [
+    {
+      "code": "DUST_STRANDED",
+      "query": "stranded dust truncation escrow conservation",
+      "expectedRuleFile": "dust-stranded/SKILL.md",
+      "topHitId": "sha256-3090e5187de470a7fdeb9c54d23b58248f45a85c653e5d36ae3aafeddeccf284",
+      "topHitSource": "skills/dust-stranded/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-3090e5187de470a7fdeb9c54d23b58248f45a85c653e5d36ae3aafeddeccf284\",\"kind\":\"chunk\",\"content\":\"source: skills/dust-stranded/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 01 — DUST_STRANDED: Naive Truncation Strands Atomic",
+      "receiptId": "qr_3e2d1c3d0eb248bdb5d84183",
+      "bundle": "evidence/dust_stranded.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_3e2d1c3d0eb248bdb5d84183",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-177754fdceef3aacc32174ece6e7a5f7cd015d243763063b8433d995e6177081\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Naive floor leaves 1 atomic unit stranded (99999999 vs 100000000); Hamilton balances delta=0."
+    },
+    {
+      "code": "ESCROW_OVERDRAFT",
+      "query": "escrow overdraft per-line half-up rounding revert",
+      "expectedRuleFile": "escrow-overdraft/SKILL.md",
+      "topHitId": "sha256-5ce1f3c61784b52cce7ed72479130ba1d69d6f2feb9f30cc58db6c8cc19cbb39",
+      "topHitSource": "skills/escrow-overdraft/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-5ce1f3c61784b52cce7ed72479130ba1d69d6f2feb9f30cc58db6c8cc19cbb39\",\"kind\":\"chunk\",\"content\":\"source: skills/escrow-overdraft/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 02 — ESCROW_OVERDRAFT: Independent Per-Line Half",
+      "receiptId": "qr_46999b21775349c48b0ed3c0",
+      "bundle": "evidence/escrow_overdraft.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_46999b21775349c48b0ed3c0",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-7b7ddce041de72cefef828ca16278180343dba6247959a64e7c4ba9642f22f52\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Independent half-up overdraws by 1 atomic unit (100000002 vs 100000001); Hamilton balances delta=0."
+    },
+    {
+      "code": "ORDER_DRIFT",
+      "query": "running remainder permutation order drift digest",
+      "expectedRuleFile": "order-drift/SKILL.md",
+      "topHitId": "sha256-28a6027318838ba002785c41a898a057b41040f5d89cf4fcf24142e9a7f9734f",
+      "topHitSource": "skills/order-drift/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-28a6027318838ba002785c41a898a057b41040f5d89cf4fcf24142e9a7f9734f\",\"kind\":\"chunk\",\"content\":\"source: skills/order-drift/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 03 — ORDER_DRIFT: Running-Remainder Balancing Hides P",
+      "receiptId": "qr_8d4555418c9f4fe287acb200",
+      "bundle": "evidence/order_drift.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_8d4555418c9f4fe287acb200",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-f014621142db5279417ced1d50f4136fcdb1e26104ee898817cb547750add77e\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Running remainder passes total check (delta=0) in both orders but flips payout digest (982ab0d34bc4 vs ab2ba009cca7); Hamilton is permutation-invariant (true)."
+    },
+    {
+      "code": "FLOAT_DRIFT",
+      "query": "IEEE 754 float precision drift BigInt Wei",
+      "expectedRuleFile": "float-drift/SKILL.md",
+      "topHitId": "sha256-3fe360388c5c73153ff9f7d3d91687176a76a50aa1c5ebb72dba53608ff356da",
+      "topHitSource": "skills/float-drift/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-3fe360388c5c73153ff9f7d3d91687176a76a50aa1c5ebb72dba53608ff356da\",\"kind\":\"chunk\",\"content\":\"source: skills/float-drift/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 04 — FLOAT_DRIFT: IEEE-754 Floating-Point Scaling and",
+      "receiptId": "qr_2303daf9acb547fd95117655",
+      "bundle": "evidence/float_drift.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_2303daf9acb547fd95117655",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-1a42b00f8c7f20bcec02ca5e011220b04768df31a87acde0ecad4510f8afc32e\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Float loses 1 cent on 1.005*100 (100.49999999999999) and drifts -1 Wei on 18-decimal fee calculation."
+    },
+    {
+      "code": "FEE_ORDER_MISMATCH",
+      "query": "post-split line fee basis mismatch contract fee",
+      "expectedRuleFile": "fee-order-mismatch/SKILL.md",
+      "topHitId": "sha256-2e206820ad47bc34974ecca3ab3fde3dbad9aac54107ccf18ec2951a11310b92",
+      "topHitSource": "skills/fee-order-mismatch/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-2e206820ad47bc34974ecca3ab3fde3dbad9aac54107ccf18ec2951a11310b92\",\"kind\":\"chunk\",\"content\":\"source: skills/fee-order-mismatch/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 05 — FEE_ORDER_MISMATCH: Post-Split Line Fees ",
+      "receiptId": "qr_5122657e734b4b71a7784150",
+      "bundle": "evidence/fee_order_mismatch.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_5122657e734b4b71a7784150",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-8a01cd231fc7c6f751cfd43119544f9eafe13f82f244b1ee42f5df653a38117b\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Per-line post-split fee sums to 274998 vs contract gross fee 275000 (drift=2); fee-first Hamilton has delta=0."
+    },
+    {
+      "code": "PARTIAL_REFUND_LEAK",
+      "query": "partial release refund non-refundable fee deficit",
+      "expectedRuleFile": "partial-refund-leak/SKILL.md",
+      "topHitId": "sha256-f2b3406e00b7dfeb30f35c5729522ef28f48f27fec6c4002f1be8c7c7b4db394",
+      "topHitSource": "skills/partial-refund-leak/SKILL.md",
+      "getContentPreview": "{\"imageId\":\"settlement-guard\",\"objectId\":\"sha256-f2b3406e00b7dfeb30f35c5729522ef28f48f27fec6c4002f1be8c7c7b4db394\",\"kind\":\"chunk\",\"content\":\"source: skills/partial-refund-leak/SKILL.md\\nlocator: lines 1-5\\n\\n# Rule 06 — PARTIAL_REFUND_LEAK: Partial Release Ref",
+      "receiptId": "qr_828d3338bd7a4123a2cd0dda",
+      "bundle": "evidence/partial_refund_leak.receipt.json",
+      "verifyOutput": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_828d3338bd7a4123a2cd0dda",
+        "byteSha256": "b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1",
+        "stateRoot": "sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "citeOutput": "{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-ab86019d820468633921b1a20478375d3ad83a25c57d5b0cb040bf8b51012a59\",\n  \"pack\": {\n    \"byteSha256\": \"b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1\",\n    \"stateRoot\": \"sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543\",\n    \"reference\": \"canglianer-rgb/settlement-guard@1.0.0\"\n  }\n}",
+      "auditSummary": "Naive refund 60000000 omits 2000000 non-refundable tranche fee, creating 2000000 unbacked deficit (max safe refund=58000000)."
+    }
+  ]
+}

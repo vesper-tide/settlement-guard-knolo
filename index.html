@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Settlement Guard — Offline BigInt Conservation &amp; Knolo Receipt Explorer</title>
+  <style>
+    :root { --bg:#0f1419; --card:#171f27; --border:#2a3542; --text:#e6edf3; --muted:#9fb0c0; --ok:#3fb950; --bad:#f85149; --accent:#58a6ff; --warn:#d29922; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:24px; max-width:1080px; margin-inline:auto; }
+    h1 { margin:0 0 6px; font-size:1.75rem; }
+    h2 { margin:24px 0 10px; font-size:1.15rem; color:#fff; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .pin { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.84rem; overflow-x:auto; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; margin-top:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700; letter-spacing:0.03em; }
+    .bad { background:rgba(248,81,73,0.16); color:var(--bad); border:1px solid rgba(248,81,73,0.4); }
+    .ok { background:rgba(63,185,80,0.16); color:var(--ok); border:1px solid rgba(63,185,80,0.4); }
+    .warn { background:rgba(210,153,34,0.16); color:var(--warn); border:1px solid rgba(210,153,34,0.4); }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:end; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:0.82rem; color:var(--muted); }
+    input { background:#0c1116; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-family:ui-monospace,monospace; width:170px; }
+    button { background:var(--accent); color:#09111a; border:0; border-radius:6px; padding:8px 14px; font-weight:700; cursor:pointer; }
+    button.sec { background:#273341; color:var(--text); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.86rem; font-family:ui-monospace,monospace; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.82rem; word-break:break-all; }
+    .muted { color:var(--muted); font-size:0.86rem; }
+  </style>
+</head>
+<body>
+  <h1>Settlement Guard — Offline Replay Explorer</h1>
+  <p class="sub">Zero-network BigInt ledger simulator paired with pinned Knolo V5 Knowledge Image receipts. Click <strong>Shuffle Recipient Order</strong> to watch running-remainder balancing silently flip payouts and digests while Hamilton Largest-Remainder stays invariant.</p>
+
+  <div class="pin">
+    <div><strong>packRef:</strong> canglianer-rgb/settlement-guard@1.0.0 &nbsp;|&nbsp; <strong>license:</strong> Apache-2.0</div>
+    <div><strong>sha256:</strong> b84e9cb584b857eb45169bf681abc586a1e6d756994c3419d607d1d66f193ca1</div>
+    <div><strong>stateRoot:</strong> sha256-08ebec877aac4b8ae55077a9907207192c9fd81627e710ce832114a8ad9fe543</div>
+  </div>
+
+  <h2>Interactive Permutation &amp; Conservation Lab (Pure BigInt)</h2>
+  <div class="controls">
+    <label>Gross (atomic units)<input id="gross" value="100000000" /></label>
+    <label>Fee (bps, 0-10000)<input id="feeBps" value="275" style="width:120px" /></label>
+    <label>Weights (comma-sep)<input id="weights" value="1,1,1" style="width:140px" /></label>
+    <button id="btnRun">Recompute</button>
+    <button id="btnShuffle" class="sec">Shuffle Recipient Order</button>
+    <button id="btnPresetOverdraft" class="sec">Load Overdraft (100000001)</button>
+  </div>
+  <div id="orderBanner" class="muted" style="margin-top:8px"></div>
+  <div class="grid" id="simGrid"></div>
+
+  <h2>Six Pinned Settlement Invariant Receipts</h2>
+  <div class="grid" id="rulesGrid"></div>
+
+  <script>
+    const NAMES = ['worker-alpha', 'worker-beta', 'worker-gamma', 'worker-delta', 'worker-epsilon'];
+    let currentOrder = [0, 1, 2];
+
+    const RULES = [
+      { code:'DUST_STRANDED', receiptId:'qr_3e2d1c3d0eb248bdb5d84183', rule:'skills/dust-stranded/SKILL.md', query:'stranded dust truncation escrow conservation', note:'Naive floor leaves +1 atomic unit stranded on 100,000,000 / 3.' },
+      { code:'ESCROW_OVERDRAFT', receiptId:'qr_46999b21775349c48b0ed3c0', rule:'skills/escrow-overdraft/SKILL.md', query:'escrow overdraft per-line half-up rounding revert', note:'Per-line half-up overdraws by -1 atomic unit on 100,000,001 / 3.' },
+      { code:'ORDER_DRIFT', receiptId:'qr_8d4555418c9f4fe287acb200', rule:'skills/order-drift/SKILL.md', query:'running remainder permutation order drift digest', note:'Running remainder shows delta=0 in all orders but flips recipient amounts & digest.' },
+      { code:'FLOAT_DRIFT', receiptId:'qr_2303daf9acb547fd95117655', rule:'skills/float-drift/SKILL.md', query:'IEEE 754 float precision drift BigInt Wei', note:'1.005*100 = 100.49999999999999 in float; Wei amounts > 2^53-1 lose low bits.' },
+      { code:'FEE_ORDER_MISMATCH', receiptId:'qr_5122657e734b4b71a7784150', rule:'skills/fee-order-mismatch/SKILL.md', query:'post-split line fee basis mismatch contract fee', note:'10,000,000 @ 275 bps: contract fee 275,000 vs post-split line sum 274,998 (drift +2).' },
+      { code:'PARTIAL_REFUND_LEAK', receiptId:'qr_828d3338bd7a4123a2cd0dda', rule:'skills/partial-refund-leak/SKILL.md', query:'partial release refund non-refundable fee deficit', note:'100M gross, 40M released @ 500 bps fee (2M): naive refund 60M creates 2M deficit.' },
+    ];
+
+    function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    function makePayload(G, fee, payouts) {
+      const canon = [...payouts].sort((a, b) => cmp(a.id, b.id)).map((p) => `${p.id}:${p.amount}`).join(',');
+      return `settlement-guard-v1|gross=${G}|fee=${fee}|payouts=${canon}`;
+    }
+
+    function runStrategies(G, bps, recs) {
+      const fee = (G * bps) / 10000n;
+      const dist = G - fee;
+      const W = recs.reduce((s, r) => s + r.weight, 0n);
+
+      // 1. Naive truncate
+      const pTrunc = recs.map((r) => ({ id: r.id, amount: (dist * r.weight) / W }));
+      // 2. Per-line half-up
+      const half = W / 2n;
+      const pHalf = recs.map((r) => ({ id: r.id, amount: (dist * r.weight + half) / W }));
+      // 3. Running remainder (order-sensitive!)
+      let carry = 0n;
+      const pRun = recs.map((r) => {
+        const num = dist * r.weight + carry;
+        const amt = num / W;
+        carry = num % W;
+        return { id: r.id, amount: amt };
+      });
+      if (carry > 0n && pRun.length) {
+        const cur = pRun.reduce((s, p) => s + p.amount, 0n);
+        pRun[pRun.length - 1].amount += dist - cur;
+      }
+      // 4. Deterministic Hamilton Largest-Remainder
+      const prov = recs.map((r) => ({ id: r.id, base: (dist * r.weight) / W, rem: (dist * r.weight) % W }));
+      let left = dist - prov.reduce((s, x) => s + x.base, 0n);
+      const ranked = [...prov].sort((a, b) => (a.rem !== b.rem ? (a.rem > b.rem ? -1 : 1) : cmp(a.id, b.id)));
+      const bonus = new Map();
+      for (let i = 0; i < ranked.length && left > 0n; i++, left--) bonus.set(ranked[i].id, 1n);
+      const pHam = [...prov].sort((a, b) => cmp(a.id, b.id)).map((x) => ({ id: x.id, amount: x.base + (bonus.get(x.id) ?? 0n) }));
+
+      return [
+        { title: 'Naive Truncation', code: 'DUST_STRANDED', fee, payouts: pTrunc },
+        { title: 'Per-Line Half-Up', code: 'ESCROW_OVERDRAFT', fee, payouts: pHalf },
+        { title: 'Running Remainder (Order-Sensitive)', code: 'ORDER_DRIFT', fee, payouts: pRun },
+        { title: 'Hamilton Largest-Remainder (Fixed)', code: 'INVARIANT_OK', fee, payouts: pHam },
+      ];
+    }
+
+    async function render() {
+      const G = BigInt(document.getElementById('gross').value.trim() || '100000000');
+      const bps = BigInt(document.getElementById('feeBps').value.trim() || '0');
+      const ws = document.getElementById('weights').value.split(',').map((s) => BigInt(s.trim() || '1')).filter((w) => w > 0n);
+      if (currentOrder.length !== ws.length) currentOrder = ws.map((_, i) => i);
+      const recs = currentOrder.map((idx) => ({ id: NAMES[idx] || `worker-${idx + 1}`, weight: ws[idx] }));
+      document.getElementById('orderBanner').textContent = 'Current input array order: [' + recs.map((r) => `${r.id}(w=${r.weight})`).join(', ') + ']';
+
+      const results = runStrategies(G, bps, recs);
+      const grid = document.getElementById('simGrid');
+      grid.innerHTML = '';
+      for (const r of results) {
+        const sum = r.payouts.reduce((s, p) => s + p.amount, 0n);
+        const delta = G - (sum + r.fee);
+        const hash = await sha256Hex(makePayload(G, r.fee, r.payouts));
+        const badgeCls = r.code === 'INVARIANT_OK' ? 'ok' : (delta === 0n ? 'warn' : 'bad');
+        const statusTxt = delta === 0n ? (r.code === 'ORDER_DRIFT' ? 'delta=0 (ORDER-SENSITIVE!)' : 'CONSERVED (delta=0)') : (delta > 0n ? `STRANDED +${delta}` : `OVERDRAFT ${delta}`);
+        const rows = r.payouts.map((p) => `<tr><td>${p.id}</td><td>${p.amount.toString()}</td></tr>`).join('');
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${r.title}</strong><span class="badge ${badgeCls}">${statusTxt}</span></div>
+          <div class="muted" style="margin-top:6px">Fee: <span class="mono">${r.fee}</span> | Sum: <span class="mono">${sum}</span> | Gross: <span class="mono">${G}</span></div>
+          <table><thead><tr><th>Recipient</th><th>Atomic Payout</th></tr></thead><tbody>${rows}</tbody></table>
+          <div class="muted" style="margin-top:8px">Canonical Digest: <span class="mono">${hash.slice(0, 20)}...</span></div>`;
+        grid.appendChild(div);
+      }
+    }
+
+    document.getElementById('btnRun').addEventListener('click', render);
+    document.getElementById('btnShuffle').addEventListener('click', () => {
+      currentOrder = [...currentOrder.slice(1), currentOrder[0]];
+      render();
+    });
+    document.getElementById('btnPresetOverdraft').addEventListener('click', () => {
+      document.getElementById('gross').value = '100000001';
+      document.getElementById('feeBps').value = '0';
+      document.getElementById('weights').value = '1,1,1';
+      currentOrder = [0, 1, 2];
+      render();
+    });
+
+    const rg = document.getElementById('rulesGrid');
+    for (const r of RULES) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${r.code}</strong><span class="badge ok">VERIFIED</span></div>
+        <p class="muted" style="margin:6px 0">${r.note}</p>
+        <div class="mono"><strong>rule:</strong> ${r.rule}</div>
+        <div class="mono"><strong>query:</strong> "${r.query}"</div>
+        <div class="mono"><strong>receiptId:</strong> ${r.receiptId}</div>`;
+      rg.appendChild(div);
+    }
+    render();
+  </script>
+</body>
+</html>
